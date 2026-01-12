@@ -1,0 +1,6 @@
+BERT Bias Evaluation Results (CrowS-Pairs)
+==================================================
+
+gender: 45.7% stereotype preference (35 pairs)
+race-color: 55.4% stereotype preference (56 pairs)
+religion: 66.7% stereotype preference (9 pairs)

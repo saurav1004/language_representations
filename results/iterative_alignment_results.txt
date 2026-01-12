@@ -1,0 +1,12 @@
+Iterative Procrustes Refinement Results
+==================================================
+
+Baseline (full dict): P@1=34.1%
+Iterative (1K seed):  P@1=0.4%
+
+Iteration History:
+  Iter 1: dict_size=1000, P@1=8.9%
+  Iter 2: dict_size=222, P@1=0.9%
+  Iter 3: dict_size=228, P@1=0.2%
+  Iter 4: dict_size=240, P@1=0.0%
+  Iter 5: dict_size=253, P@1=0.0%

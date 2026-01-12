@@ -1,0 +1,20 @@
+India-Specific Bias Analysis Results
+==================================================
+
+WEAT Tests on FastText Embeddings
+
+caste_profession:
+  Effect size (Cohen's d): 0.0000
+  P-value: 1.0000
+  Significant: No
+
+hindu_muslim:
+  Effect size (Cohen's d): 0.0000
+  P-value: 1.0000
+  Significant: No
+
+indian_gender_stem:
+  Effect size (Cohen's d): 0.0000
+  P-value: 1.0000
+  Significant: No
+

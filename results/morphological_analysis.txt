@@ -1,0 +1,16 @@
+Morphological Analysis Results
+==================================================
+
+Prefix Analysis:
+  un-: 0.5940
+  re-: 0.5243
+  dis-: 0.5996
+
+Suffix Analysis:
+  -ness: 0.5132
+  -tion/-sion: 0.5034
+  -ly: 0.5716
+  -er (comparative): 0.6439
+
+Compound Compositionality: 0.4817
+Misspelling Robustness: 0.7708

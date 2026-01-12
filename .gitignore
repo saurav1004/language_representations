@@ -1,0 +1,21 @@
+
+# Data
+data/
+embeddings/
+corpora/
+*.vec
+*.vec.gz
+*.tar.gz
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.env
+
+# Jupyter
+.ipynb_checkpoints/
+
+# OS
+.DS_Store
