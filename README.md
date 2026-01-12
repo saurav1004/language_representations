@@ -2,6 +2,8 @@
 
 A comprehensive framework for exploring word embedding generation, evaluation, and cross-lingual alignment between English and Hindi.
 
+![alt text](<assets/Dashboard.png>)
+
 ## Project Overview
 
 This project addresses three key areas in computational linguistics:

@@ -64,11 +64,11 @@ MORPHOLOGY_RESULTS = {
 }
 
 TRANSLATION_EXAMPLES = [
-    {"en": "water", "hi": ["", "", ""]},
-    {"en": "school", "hi": ["", "", ""]},
-    {"en": "computer", "hi": ["", "", ""]},
-    {"en": "book", "hi": ["", "", ""]},
-    {"en": "mother", "hi": ["", "", ""]}
+    {"en": "water", "hi": ["पानी", "जल", "पीने"]},
+    {"en": "school", "hi": ["स्कूल", "विद्यालय", "पाठशाला"]},
+    {"en": "computer", "hi": ["कंप्यूटर", "संगणक", "कम्प्यूटर"]},
+    {"en": "book", "hi": ["किताब", "पुस्तक", "ग्रंथ"]},
+    {"en": "mother", "hi": ["माँ", "माता", "जननी"]}
 ]
 
 WORD_CATEGORIES = {
