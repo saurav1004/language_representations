@@ -794,7 +794,7 @@ def create_dashboard(similarity_data, output_path):
                     </div>
                 </div>
                 <p style="font-size: 12px; color: var(--text-secondary); margin-top: 15px;">
-                    <strong>Why?</strong> Co-occurrence lacks relational structure. "king" and "victim" co-occur in news; "paris" and "germany" co-occur in EU contexts.
+                    <strong>Why?</strong> Co-occurrence captures contextual associations, not semantic relations. News corpus biases ("woman" + "victim" in crime reporting) and topical similarity (European countries) override relational structure.
                 </p>
             </div>
         </section>
