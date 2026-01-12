@@ -3,9 +3,9 @@
 A comprehensive framework for exploring word embedding generation, evaluation, and cross-lingual alignment between English and Hindi.
 
 > [!IMPORTANT]
-> 📄 **[Project Report](docs/REPORT.md)** — Task completion summary, methodology, and key insights.
-> 📊 **[Experimental Results](docs/RESULTS.md)** — All quantitative results consolidated.
-> 📖 **[Methodology & Design Choices](docs/METHODOLOGY.md)** — Hyperparameter decisions and theoretical background.
+>  **[Project Report](docs/REPORT.md)** — Task completion summary, methodology, and key insights.
+>  **[Experimental Results](docs/RESULTS.md)** — All quantitative results consolidated.
+>  **[Methodology & Design Choices](docs/METHODOLOGY.md)** — Hyperparameter decisions and theoretical background.
 > Dashboard: `results/visualizations/dashboard.html` 
 
 ![alt text](<assets/Dashboard.png>)
