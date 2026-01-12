@@ -4,6 +4,13 @@ A comprehensive framework for exploring word embedding generation, evaluation, a
 
 ![alt text](<assets/Dashboard.png>)
 
+> [!NOTE]
+> **Using the Notebooks**
+> The files in `notebooks/` are Python "Percent Scripts" (`.py` with `# %%` markers).
+> - **VS Code**: Right-click > "Run in Interactive Window".
+> - **Jupyter Lab**: Open directly (requires `jupytext` extension) or convert to `.ipynb`.
+> - **Why?**: This format is version-control friendly and works as both a script and a notebook.
+
 ## Project Overview
 
 This project addresses three key areas in computational linguistics:
