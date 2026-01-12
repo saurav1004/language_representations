@@ -19,6 +19,8 @@ This project addresses three key areas in computational linguistics:
 2. **Part 2: Cross-lingual Alignment** - Aligning English and Hindi embedding spaces
 3. **Part 3: Harmful Associations** - Evaluating biases in static and contextual embeddings
 
+📖 **[Methodology & Design Choices](docs/METHODOLOGY.md)** - Detailed justification for all hyperparameters and theoretical background.
+
 ## Project Structure
 
 ```
