@@ -147,6 +147,10 @@ bias_scores = evaluate_crows_pairs_bert(pairs)
 - Caliskan, A., et al. (2017). *Semantics derived automatically from language corpora contain human-like biases* (WEAT)
 - Nangia, N., et al. (2020). *CrowS-Pairs: A Challenge Dataset for Measuring Social Biases in Masked Language Models*
 
+## Acknowledgments
+
+The interactive results dashboard (`results/visualizations/dashboard.html`) was created with AI assistance. All experimental design, analysis, and core implementation are original work.
+
 ## License
 
 MIT License
