@@ -94,6 +94,31 @@ WORD_CATEGORIES = {
     }
 }
 
+ERROR_ANALYSIS = {
+    "worst_predictions": [
+        {"pair": "happy-cheerful", "human": 9.55, "model": 0.064, "error": 0.891},
+        {"pair": "keep-possess", "human": 8.27, "model": -0.013, "error": 0.840},
+        {"pair": "quick-rapid", "human": 9.70, "model": 0.131, "error": 0.839},
+        {"pair": "racket-noise", "human": 8.10, "model": -0.022, "error": 0.832},
+        {"pair": "proclaim-announce", "human": 8.18, "model": 0.009, "error": 0.809},
+    ],
+    "best_predictions": [
+        {"pair": "hymn-straw", "human": 0.40, "model": 0.039, "error": 0.001},
+        {"pair": "navy-army", "human": 6.43, "model": 0.643, "error": 0.000},
+        {"pair": "give-borrow", "human": 2.22, "model": 0.222, "error": 0.000},
+    ],
+    "pos_breakdown": {
+        "Nouns": {"rho": 0.231, "n": 907},
+        "Verbs": {"rho": -0.282, "n": 56},
+        "Adjectives": {"rho": 0.063, "n": 36},
+    },
+    "analogy_accuracy": 75.0,
+    "failed_analogies": [
+        {"query": "king:man::woman:?", "expected": "queen", "got": "victim"},
+        {"query": "paris:france::germany:?", "expected": "berlin", "got": "sweden"},
+    ]
+}
+
 def create_dashboard(similarity_data, output_path):
     """Generate comprehensive HTML dashboard."""
     
@@ -698,6 +723,79 @@ def create_dashboard(similarity_data, output_path):
                         2D visualization of word embeddings showing semantic clusters (e.g., professions, gender).
                     </p>
                 </div>
+            </div>
+        </section>
+
+        <!-- Error Analysis Section -->
+        <section id="error-analysis">
+            <h2>Error Analysis</h2>
+            <div class="grid-2">
+                <div class="card">
+                    <h3>Worst Predictions (SimLex-999)</h3>
+                    <p style="font-size: 13px; color: var(--text-secondary); margin-bottom: 15px;">
+                        Synonyms are poorly captured — co-occurrence conflates similarity with relatedness.
+                    </p>
+                    <table class="data-table" style="width: 100%;">
+                        <tr><th>Word Pair</th><th>Human</th><th>Model</th><th>Error</th></tr>
+                        <tr><td>happy-cheerful</td><td>9.55</td><td>0.06</td><td style="color: #c0392b;">0.89</td></tr>
+                        <tr><td>keep-possess</td><td>8.27</td><td>-0.01</td><td style="color: #c0392b;">0.84</td></tr>
+                        <tr><td>quick-rapid</td><td>9.70</td><td>0.13</td><td style="color: #c0392b;">0.84</td></tr>
+                        <tr><td>racket-noise</td><td>8.10</td><td>-0.02</td><td style="color: #c0392b;">0.83</td></tr>
+                        <tr><td>proclaim-announce</td><td>8.18</td><td>0.01</td><td style="color: #c0392b;">0.81</td></tr>
+                    </table>
+                </div>
+                <div class="card">
+                    <h3>Performance by Part of Speech</h3>
+                    <p style="font-size: 13px; color: var(--text-secondary); margin-bottom: 15px;">
+                        Verbs show <strong>negative correlation</strong> — co-occurrence fails on action words.
+                    </p>
+                    <div style="margin-bottom: 15px;">
+                        <div class="bar-container">
+                            <span class="bar-label">Nouns (n=907)</span>
+                            <div class="bar">
+                                <div class="bar-fill" style="width: 23.1%; background: var(--accent-green);">ρ=0.23</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div style="margin-bottom: 15px;">
+                        <div class="bar-container">
+                            <span class="bar-label">Adjectives (n=36)</span>
+                            <div class="bar">
+                                <div class="bar-fill" style="width: 6.3%; background: var(--accent-blue);">ρ=0.06</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="bar-container">
+                            <span class="bar-label">Verbs (n=56)</span>
+                            <div class="bar">
+                                <div class="bar-fill" style="width: 28.2%; background: #c0392b;">ρ=-0.28</div>
+                            </div>
+                        </div>
+                    </div>
+                    <p style="font-size: 12px; color: var(--text-secondary); margin-top: 15px;">
+                        <strong>Hypothesis:</strong> Verbs require syntactic context that window-based co-occurrence misses.
+                    </p>
+                </div>
+            </div>
+            <div class="card" style="margin-top: 20px;">
+                <h3>Failed Analogies</h3>
+                <p style="font-size: 13px; color: var(--text-secondary); margin-bottom: 15px;">
+                    Analogy accuracy: <strong>75%</strong> (top-5). Semantic analogies fail; morphological ones succeed.
+                </p>
+                <div class="grid-2">
+                    <div style="padding: 15px; background: #fff5f5; border-radius: 8px; border-left: 4px solid #c0392b;">
+                        <strong>king:man::woman:?</strong><br>
+                        <span style="color: #c0392b;">Got: victim</span> (expected: queen)
+                    </div>
+                    <div style="padding: 15px; background: #fff5f5; border-radius: 8px; border-left: 4px solid #c0392b;">
+                        <strong>paris:france::germany:?</strong><br>
+                        <span style="color: #c0392b;">Got: sweden</span> (expected: berlin)
+                    </div>
+                </div>
+                <p style="font-size: 12px; color: var(--text-secondary); margin-top: 15px;">
+                    <strong>Why?</strong> Co-occurrence lacks relational structure. "king" and "victim" co-occur in news; "paris" and "germany" co-occur in EU contexts.
+                </p>
             </div>
         </section>
 

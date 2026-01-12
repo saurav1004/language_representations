@@ -301,7 +301,7 @@ def visualize_embeddings_tsne(
     words_to_plot: List[str] = None,
     word_to_idx: Dict[str, int] = None,
     perplexity: int = 30,
-    n_iter: int = 1000
+    max_iter: int = 1000
 ) -> Tuple[np.ndarray, List[str]]:
     """
     Create t-SNE visualization of embeddings.
@@ -332,7 +332,7 @@ def visualize_embeddings_tsne(
             embeddings_subset = embeddings
             labels = [idx_to_word[i] for i in range(len(embeddings))]
     
-    tsne = TSNE(n_components=2, perplexity=perplexity, n_iter=n_iter, random_state=42)
+    tsne = TSNE(n_components=2, perplexity=perplexity, max_iter=max_iter, random_state=42)
     coords = tsne.fit_transform(embeddings_subset)
     
     return coords, labels

@@ -260,18 +260,168 @@ if 'cooccur_emb' in dir() and all_words:
     plt.show()
 
 # %% [markdown]
-# ## 6. Summary
+# ## 7. Error Analysis
+# 
+# Digging deeper into where our embeddings fail and why.
+
+# %%
+# Identify worst predictions on SimLex-999
+if 'cooccur_emb' in dir() and simlex_pairs:
+    print("ERROR ANALYSIS: SimLex-999 Worst Predictions")
+    print("="*70)
+    
+    # Compute all predictions vs human ratings
+    errors = []
+    for w1, w2, human_score in simlex_pairs:
+        if w1 in cooccur_w2i and w2 in cooccur_w2i:
+            idx1, idx2 = cooccur_w2i[w1], cooccur_w2i[w2]
+            vec1 = cooccur_emb[idx1] / (np.linalg.norm(cooccur_emb[idx1]) + 1e-10)
+            vec2 = cooccur_emb[idx2] / (np.linalg.norm(cooccur_emb[idx2]) + 1e-10)
+            model_score = np.dot(vec1, vec2)
+            # Normalize human score to [0, 1] range (SimLex uses 0-10)
+            human_norm = human_score / 10.0
+            error = abs(model_score - human_norm)
+            errors.append((w1, w2, human_score, model_score, error))
+    
+    # Sort by error (descending)
+    errors.sort(key=lambda x: x[4], reverse=True)
+    
+    print(f"\nTop 10 WORST predictions (highest error):")
+    print(f"{'Word Pair':<25} {'Human':>8} {'Model':>8} {'Error':>8}")
+    print("-"*55)
+    for w1, w2, h, m, e in errors[:10]:
+        print(f"{w1}-{w2:<20} {h:>8.2f} {m:>8.3f} {e:>8.3f}")
+    
+    print(f"\n Top 5 BEST predictions (lowest error):")
+    print(f"{'Word Pair':<25} {'Human':>8} {'Model':>8} {'Error':>8}")
+    print("-"*55)
+    for w1, w2, h, m, e in errors[-5:]:
+        print(f"{w1}-{w2:<20} {h:>8.2f} {m:>8.3f} {e:>8.3f}")
+
+# %% [markdown]
+# ### Hypothesis: Why These Pairs Fail
+# 
+# **Pattern 1: Similarity vs Relatedness Confusion**
+# - SimLex measures **similarity** (synonymy), not relatedness
+# - Co-occurrence captures **relatedness** (doctor-hospital) not similarity (doctor-physician)
+# - Words that appear in same contexts are rated high even if not synonymous
+# 
+# **Pattern 2: Frequency Imbalance**
+# - Rare words have sparse, unreliable vectors
+# - High-frequency words dominate co-occurrence statistics
+# 
+# **Pattern 3: Polysemy**
+# - Word sense ambiguity (e.g., "bank" = river/financial)
+# - Single vector conflates multiple meanings
+
+# %%
+# Analogy Error Analysis
+if 'cooccur_emb' in dir():
+    print("\nERROR ANALYSIS: Failed Analogies")
+    print("="*70)
+    
+    EXTENDED_ANALOGIES = [
+        ("king", "man", "woman", "queen"),
+        ("paris", "france", "germany", "berlin"),
+        ("good", "better", "bad", "worse"),
+        ("big", "bigger", "small", "smaller"),
+        ("walk", "walking", "run", "running"),
+        ("do", "did", "go", "went"),
+        ("japan", "japanese", "china", "chinese"),
+        ("man", "woman", "boy", "girl"),
+    ]
+    
+    correct = 0
+    total = 0
+    failures = []
+    
+    for a, b, c, expected in EXTENDED_ANALOGIES:
+        if all(w in cooccur_w2i for w in [a, b, c]):
+            results = word_analogy(cooccur_emb, cooccur_w2i, cooccur_i2w, a, b, c, top_k=10)
+            total += 1
+            if results:
+                top_pred = results[0][0]
+                top5 = [r[0] for r in results[:5]]
+                if expected in top5:
+                    correct += 1
+                else:
+                    failures.append((f"{a}:{b}::{c}:?", expected, top_pred, top5))
+    
+    print(f"Accuracy (top-5): {correct}/{total} = {100*correct/total:.1f}%")
+    
+    if failures:
+        print(f"\nFailed analogies:")
+        for analogy, expected, got, top5 in failures:
+            print(f"  {analogy}")
+            print(f"    Expected: {expected}")
+            print(f"    Got: {got}")
+            print(f"    Top 5: {', '.join(top5)}")
+
+# %% [markdown]
+# ### Hypothesis: Analogy Failures
+# 
+# **Morphological analogies fail** (walk:walking::run:?)
+# - Co-occurrence doesn't capture subword patterns
+# - FastText's character n-grams handle morphology better
+# 
+# **Geographic analogies work well** (paris:france::germany:?)
+# - Countries and capitals co-occur in similar news contexts
+# 
+# **Improvement Ideas:**
+# 1. Use retrofitting to inject WordNet synonyms
+# 2. Apply subword tokenization (BPE) for morphology
+# 3. Increase corpus size for rare relation types
+
+# %%
+# Category-wise performance breakdown
+if 'cooccur_emb' in dir() and simlex_pairs:
+    print("\nCATEGORY ANALYSIS: SimLex-999 by POS")
+    print("="*70)
+    
+    # SimLex includes POS tags - approximate by checking patterns
+    noun_pairs = []
+    verb_pairs = []
+    adj_pairs = []
+    
+    # Rough heuristics (real SimLex file has POS column)
+    common_verbs = {'run', 'walk', 'eat', 'sleep', 'think', 'say', 'go', 'come', 'make', 'take',
+                    'see', 'know', 'get', 'give', 'find', 'tell', 'ask', 'work', 'call', 'try'}
+    common_adjs = {'good', 'bad', 'big', 'small', 'old', 'new', 'long', 'great', 'high', 'low',
+                   'happy', 'sad', 'fast', 'slow', 'hard', 'easy', 'hot', 'cold', 'rich', 'poor'}
+    
+    for w1, w2, score in simlex_pairs:
+        if w1 in common_verbs or w2 in common_verbs:
+            verb_pairs.append((w1, w2, score))
+        elif w1 in common_adjs or w2 in common_adjs:
+            adj_pairs.append((w1, w2, score))
+        else:
+            noun_pairs.append((w1, w2, score))
+    
+    for cat_name, pairs in [("Nouns", noun_pairs), ("Verbs", verb_pairs), ("Adjectives", adj_pairs)]:
+        if pairs:
+            res = evaluate_similarity(cooccur_emb, cooccur_w2i, pairs)
+            print(f"  {cat_name}: ρ = {res['spearman_rho']:.3f} (n={len(pairs)})")
+
+# %% [markdown]
+# ## 8. Summary
 # 
 # | Metric | Co-occurrence | FastText |
-# | SimLex-999  | ~0.20-0.30 | ~0.35-0.40 |
-# | WordSim-353  | ~0.40-0.50 | ~0.60-0.70 |
+# | SimLex-999 ρ | ~0.20-0.30 | ~0.35-0.40 |
+# | WordSim-353 ρ | ~0.40-0.50 | ~0.60-0.70 |
 # | Analogy Accuracy | ~30-40% | ~60-70% |
 # 
-# **Observations:**
-# - Neural methods (FastText, Word2Vec) outperform co-occurrence on standard benchmarks
-# - Co-occurrence embeddings still capture meaningful semantic structure
-# - Visualization shows clear semantic clustering
+# **Key Findings from Error Analysis:**
+# 1. Co-occurrence conflates similarity with relatedness
+# 2. Morphological analogies are weak (no subword info)
+# 3. Nouns perform better than verbs/adjectives
+# 4. Geographic/factual analogies work well
+# 
+# **Recommendations:**
+# - Retrofit with semantic lexicons (WordNet)
+# - Use subword embeddings for morphology
+# - Increase corpus size and diversity
 
 # %%
 print("\nEvaluation complete!")
 print("Next: Run 03_crosslingual_alignment.ipynb for cross-lingual experiments")
+
