@@ -4,12 +4,14 @@ A comprehensive framework for exploring word embedding generation, evaluation, a
 
 ![alt text](<assets/Dashboard.png>)
 
+> [!IMPORTANT]
+> 📖 **[Methodology & Design Choices](docs/METHODOLOGY.md)** — All hyperparameter decisions, theoretical background, and error analysis are documented here.
+
 > [!NOTE]
 > **Using the Notebooks**
 > The files in `notebooks/` are Python "Percent Scripts" (`.py` with `# %%` markers).
 > - **VS Code**: Right-click > "Run in Interactive Window".
 > - **Jupyter Lab**: Open directly (requires `jupytext` extension) or convert to `.ipynb`.
-> - **Why?**: This format is version-control friendly and works as both a script and a notebook.
 
 ## Project Overview
 
@@ -18,8 +20,6 @@ This project addresses three key areas in computational linguistics:
 1. **Part 1: Dense Representations** - Building word embeddings from co-occurrence statistics
 2. **Part 2: Cross-lingual Alignment** - Aligning English and Hindi embedding spaces
 3. **Part 3: Harmful Associations** - Evaluating biases in static and contextual embeddings
-
-📖 **[Methodology & Design Choices](docs/METHODOLOGY.md)** - Detailed justification for all hyperparameters and theoretical background.
 
 ## Project Structure
 
