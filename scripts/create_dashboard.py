@@ -688,6 +688,19 @@ def create_dashboard(similarity_data, output_path):
             </div>
         </section>
         
+        <!-- t-SNE Section -->
+        <section id="tsne-viz">
+            <h2> Semantic Space Visualization</h2>
+            <div class="card">
+                <div style="text-align: center;">
+                    <img src="tsne_semantic_categories.png" alt="t-SNE Visualization" style="max-width: 100%; border-radius: 8px;">
+                    <p style="margin-top: 15px; font-size: 13px; color: var(--text-secondary);">
+                        2D visualization of word embeddings showing semantic clusters (e.g., professions, gender).
+                    </p>
+                </div>
+            </div>
+        </section>
+
         <!-- Word Explorer Section -->
         <section id="explorer">
             <h2> Word Similarity Explorer</h2>
